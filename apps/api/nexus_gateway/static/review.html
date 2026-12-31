@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judge access · Aracne Gameplanner</title>
+  <link rel="stylesheet" href="/auth/assets/auth.css">
+  <script src="/auth/assets/review.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="mark" aria-hidden="true">A</span>
+      <span><strong>ARACNE</strong><small>GAMEPLANNER</small></span></div>
+    <h1>Judge access</h1>
+    <p>Scout a matchup, review suggested picks and bans, then play through a Fearless series.</p>
+    <form method="post" action="/auth/review">
+      <label for="code">Private access code</label>
+      <input id="code" type="password" autocomplete="off" spellcheck="false"
+             autocapitalize="off" required maxlength="64" aria-describedby="status">
+      <button>Open Gameplanner</button>
+      <div id="status" role="status" class="status"></div>
+    </form>
+    <small>Private review · Sign out when finished. Sessions expire after 30 minutes of inactivity.</small>
+  </main>
+</body>
+</html>

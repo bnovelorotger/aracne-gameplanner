@@ -1,16 +1,20 @@
 import { chromium } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
+const review = process.argv.includes("--review") ? JSON.parse(readFileSync(0,"utf8")) : null;
 let step = "browser startup";
 async function walkthrough(page, handoff) {
   // Keep team evidence and draft moves in a disposable browser context.
-  const origin = "http://127.0.0.1:3371";
+  const origin = review ? "https://review.test" : "http://127.0.0.1:3371";
   const check = (v, label) => { if (!v) throw Error(label); };
   const button = name => page.getByRole("button", {name, exact:true});
   const reads = new Set(["options","lineups","preparation","evidence","ban-clean","standard-risk","fearless-risk"]);
   const blocked = [];
   await page.context().route("**/*", route => {
     const req = route.request(), url = new URL(req.url());
-    if (url.origin === origin && (req.method() === "GET" || (req.method() === "POST" &&
+    if (url.origin === origin && (req.method() === "GET" ||
+        (review && req.method()==="POST" && ["/auth/review","/auth/logout"].includes(url.pathname)) ||
+        (req.method() === "POST" &&
         url.pathname.startsWith("/api/enrichment/draft/v1/") && reads.has(url.pathname.split("/").pop()))))
       return route.continue();
     blocked.push(req.method());
@@ -29,6 +33,21 @@ async function walkthrough(page, handoff) {
   };
   step = "matchup";
   await page.goto(origin+"/draft/preparation",{waitUntil:"domcontentloaded"});
+  if (review) {
+    step = "reviewer sign-in";
+    await page.getByRole("heading",{name:"Judge access"}).waitFor({timeout:15000});
+    check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"login overflow");
+    const field = page.getByLabel("Private access code");
+    if (!handoff) {
+      await field.fill("invalid");
+      await field.press("Enter");
+      await page.getByRole("status").filter({hasText:"Invalid or expired"}).waitFor({timeout:10000});
+    }
+    await field.fill(review.code);
+    await field.press("Enter");
+    await page.waitForURL(origin+"/draft/preparation",{timeout:30000});
+    step = "reviewer matchup";
+  }
   const blue = page.getByRole("button",{name:/^(My team: |Work as )Blue Team$/});
   await blue.waitFor({timeout:90000});
   page.setDefaultTimeout(30000);
@@ -107,13 +126,30 @@ async function walkthrough(page, handoff) {
       check(result.locks===10 && await tile(played[0]).isEnabled(),"carryover");
     }
   }
+  if (review) {
+    step = "reviewer logout";
+    const signedOut = await page.evaluate(async () => {
+      const response = await fetch("/auth/logout",{method:"POST"});
+      const denied = await fetch("/api/enrichment/draft/v1/options",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:"{}",
+      });
+      return response.ok && denied.status===401;
+    });
+    check(signedOut,"logout");
+  }
   check(!blocked.length,"unexpected request");
   return result;
 }
 
 const present = process.argv.includes("--present");
 const ready = present || process.argv.includes("--ready");
-const browser = await chromium.launch({headless:!present});
+if (review && (!Number.isInteger(review.port) || !/^[a-zA-Z0-9+/]{43}=$/.test(review.pin)))
+  throw Error("Invalid local TLS configuration");
+const browser = await chromium.launch({headless:!present,args:review ? [
+  "--no-proxy-server",
+  "--host-resolver-rules=MAP review.test 127.0.0.1:"+review.port+", MAP * ~NOTFOUND",
+  "--ignore-certificate-errors-spki-list="+review.pin,
+] : []});
 try {
   for (const width of ready ? [1440] : [1440,390]) {
     const context = await browser.newContext({

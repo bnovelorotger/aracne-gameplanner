@@ -2,7 +2,7 @@
 
 **Prepare a matchup, test a ban, and see what changes before your next pick.**
 
-This source review contains the canonical Next.js workspace, the FastAPI routes, Nexus Data Core and the ranking implementations. The configured presentation host runs the product with an authorized competitive catalog. A source checkout does not include that catalog, player or team assets, the host gateway, secrets, or fitted parameters. The small synthetic fixture is for automated regression tests.
+This source review contains the canonical Next.js workspace, the FastAPI routes, Nexus Data Core and the ranking implementations. The configured presentation host runs the product with an authorized competitive catalog. A source checkout does not include that catalog, player or team assets, personal gateway configuration, secrets, or fitted parameters. The small synthetic fixture is for automated regression tests.
 
 ## Try it on the presentation host
 
@@ -44,6 +44,13 @@ pnpm build
 ```
 
 The build verifies compilation. The operational path requires the separately provisioned read-only canonical service and matching active model revisions. Never point tests at a retained catalog.
+
+## Independent judge access
+
+Use the [review gateway runbook](docs/judge-access.md) for a disposable HTTPS rehearsal
+or a separately routed judge service. The real host must already have the licensed
+runtime. This checkout includes the gateway code without credentials, private
+configuration or the fitted parameters.
 
 ## Operator checks
 
