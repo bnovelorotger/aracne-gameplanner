@@ -1,0 +1,12 @@
+.reserve {font-variant-numeric:tabular-nums}
+.reserve [data-level=tight], .hint, .hint b {color:#ffd18b!important}
+.reserve [data-level=short] {color:#ff9da7!important}
+.reserve [data-level=tight] {background:#ffc06713!important}
+.reserve [data-level=short] {background:#ff899413!important}
+.reserve [data-level] svg, .hint svg {color:inherit!important}
+.reserve small {display:block;padding-bottom:5px}
+.marker {color:#ffce85;font-size:11px;cursor:help;white-space:nowrap}
+.reserve span {white-space:nowrap}
+@media(max-width:600px){
+  .reserve :global(.di03-lanes)>div {padding:4px 1px!important;display:flex!important;flex-direction:column;gap:3px}
+}

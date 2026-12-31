@@ -1,0 +1,116 @@
+.studio .di button:not(:disabled) {
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.studio .di button:not(:disabled):hover {
+  border-color: var(--violet);
+  background-color: var(--hover);
+  color: white;
+}
+.studio .di button:not(:disabled):active {
+  transform: scale(0.965);
+  box-shadow: inset 0 0 0 2px var(--violet);
+  background: var(--chosen);
+  color: white;
+}
+.studio .di button.di-primary:not(:disabled):hover {
+  background: #cdbdff;
+  color: var(--action);
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .di button:not(:disabled) {
+    transition: none;
+  }
+  .studio .di button:not(:disabled):active {
+    transform: none;
+  }
+}
+.team-crest,
+.portrait,
+.lane-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.team-crest {
+  width: 38px;
+  height: 40px;
+  color: var(--tone, var(--secondary));
+  margin-right: 6px;
+}
+.team-title .team-crest {
+  width: 50px;
+  height: 52px;
+}
+.sim-turn .team-crest {
+  width: 26px;
+  height: 29px;
+}
+.portrait {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--raised);
+}
+.di .substitute {
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--bright);
+  background: linear-gradient(145deg, var(--raised), var(--raised));
+  border: 1px solid var(--stroke);
+}
+.lane-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--quiet);
+}
+.lane-icon[data-main="true"],
+button[aria-pressed="true"] .lane-icon {
+  color: var(--violet);
+  filter: drop-shadow(0 1px 2px var(--canvas));
+}
+.sim-team .team-crest {
+  color: var(--team);
+}
+.sim-team[data-active="true"] h3 {
+  color: var(--team);
+}
+.sim [data-side="Blue"] {
+  --tone: var(--us);
+}
+.sim [data-side="Red"] {
+  --tone: var(--them);
+}
+.studio .signals .portrait {
+  width: 30px;
+  height: 30px;
+}
+.studio img.team-crest {
+  object-fit: contain;
+  border-radius: 7px;
+  padding: 3px;
+  background: var(--field);
+}
+.studio img.team-crest[data-light="true"] {
+  background: var(--bright);
+}
+.studio .sim-team[data-active="true"] {
+  box-shadow: inset 0 0 0 1px var(--team);
+}
+.studio .sim .sim-slots li[data-preview="true"] .portrait {
+  filter: none;
+  opacity: 1;
+}
+.studio .sim-team .team-crest,
+.studio .team-title .team-crest {
+  fill: var(--raised);
+}
+.studio .sim-slots li[data-preview="true"] {
+  border: 2px solid var(--violet);
+  background: var(--chosen);
+}

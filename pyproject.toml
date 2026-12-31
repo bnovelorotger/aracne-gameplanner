@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexus-intelligence"
+version = "0.1.0"
+description = "Data-first competitive League of Legends intelligence platform"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "alembic==1.20.1",
+  "fastapi==0.165.2",
+  "httpx==0.29.0",
+  "psycopg[binary]==3.3.9",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "segno==1.6.6",
+  "sqlalchemy==2.1.10",
+  "structlog==26.1.0",
+  "tenacity==9.2.1",
+  "typer==0.29.3",
+  "uvicorn[standard]==0.56.0",
+  "webauthn==3.0.1",
+]
+
+[project.optional-dependencies]
+research = ["numpy==2.2.6", "scipy==1.15.3", "scipy-stubs==1.15.3.0", "optype==0.20.0"]
+dev = [
+  "aiosqlite==0.22.1",
+  "mypy==2.4.1",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+]
+
+[project.scripts]
+nexus = "nexus_data_core.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/data_core/nexus_data_core", "apps/api/nexus_api", "apps/api/nexus_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --disable-warnings"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+disallow_untyped_defs = true
+

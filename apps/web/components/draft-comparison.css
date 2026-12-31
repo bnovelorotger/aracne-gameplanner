@@ -1,0 +1,454 @@
+.studio .cp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.studio .cp .di-card {
+  padding: clamp(12px, 1.8vw, 22px);
+  min-width: 0;
+  overflow: visible;
+}
+.studio .cp h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.cp small,
+.cp-label {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.cp-tools,
+.cp-note,
+.cp-more,
+.cp-tools > div,
+.cp-toggle,
+.cp-team,
+.cp-group > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cp-tools,
+.cp-note {
+  justify-content: space-between;
+}
+.cp-note {
+  margin-top: 14px;
+}
+.studio .cp-tools :is(input[type="search"], select) {
+  width: auto;
+  min-width: 0;
+  min-height: 38px;
+  margin: 0;
+  font-size: 13px;
+}
+.studio .cp-tools input[type="search"] {
+  width: 170px;
+}
+.cp-match,
+.cp-mirror {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.cp-match {
+  margin: 20px 0 12px;
+}
+.cp-team {
+  flex-wrap: nowrap;
+}
+.cp-team.theirs {
+  text-align: right;
+  flex-direction: row-reverse;
+}
+.cp-team strong,
+.cp-team small,
+.cp-champ small,
+.cp-pick small {
+  display: block;
+}
+.cp-team strong,
+.cp-lane > small,
+.cp-breakdown b.ours,
+.cp-breakdown b.theirs {
+  color: var(--tone);
+}
+.studio .cp-team .team-crest {
+  width: 36px;
+  height: 36px;
+}
+.cp-toggle {
+  background: var(--field);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+  justify-content: center;
+}
+.studio .cp-toggle button,
+.studio .cp-more button,
+.studio .cp-expand,
+.studio .cp-selected button {
+  min-height: 36px;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.studio .cp-toggle button:not([aria-pressed="true"]) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--secondary);
+}
+.cp-mirror {
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  text-align: center;
+}
+.cp-label {
+  padding: 7px 0;
+  font-weight: 600;
+}
+.cp-contest,
+.cp-ban-row:not(.cp-label) {
+  border-top: 1px solid var(--edge);
+}
+.cp-contest {
+  position: relative;
+}
+.studio .cp :is(button.cp-wing, button.cp-champ, button.cp-ban-rate, button.cp-pick, .cp-group button) {
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+.studio .cp :is(button.cp-wing, button.cp-champ, button.cp-ban-rate, button.cp-pick, .cp-group button):hover,
+.studio .cp button.cp-champ[aria-expanded="true"] {
+  background: var(--raised);
+  color: var(--bright);
+}
+.studio .cp .cp-wing {
+  display: grid;
+  grid-template-columns: 52px 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+}
+.cp-wing.theirs {
+  direction: rtl;
+}
+.cp-wing > * {
+  direction: ltr;
+}
+.cp-wing b {
+  color: var(--tone);
+}
+.cp-secondary {
+  color: var(--quiet);
+}
+.cp-track {
+  background: var(--edge);
+  height: 9px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cp-track i,
+.cp-ban-rate i {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  border-radius: inherit;
+}
+.cp-wing.ours i {
+  margin-left: auto;
+}
+.studio .cp .portrait {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 7px;
+}
+.studio .cp button.cp-champ,
+.studio .cp button.cp-pick {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  font-weight: 600;
+  min-height: 52px;
+}
+.cp-champ small,
+.cp-pick small {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.cp-breakdown {
+  padding: 12px;
+  background: var(--field);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  font-size: 13px;
+  width: min(100%, 360px);
+  margin: 0 auto 10px;
+  text-align: center;
+}
+.cp-breakdown:not(.pinned) {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  box-shadow: 0 12px 30px #0006;
+}
+.cp-breakdown > div {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  padding: 3px 0;
+}
+.cp-breakdown > div:nth-child(2),
+.cp-breakdown > div:nth-child(8) {
+  border-top: 1px solid var(--edge);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.cp-breakdown span {
+  color: var(--quiet);
+}
+.cp-more {
+  justify-content: center;
+  margin-top: 12px;
+}
+.cp-empty {
+  text-align: center;
+  color: var(--quiet);
+  padding: 16px 0;
+  font-size: 13px;
+}
+.cp-bans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.studio .cp .cp-ban h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cp-ban h3:before {
+  content: "";
+  background: var(--tone);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+}
+.cp-ban-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% 16% 22%;
+  gap: 3px;
+  text-align: center;
+  align-items: center;
+  font-size: 13px;
+}
+.cp-ban-row > :first-child {
+  text-align: left;
+}
+.cp-ban-row.cp-label {
+  margin-top: 6px;
+  padding-block: 0;
+  font-size: 12px;
+}
+.studio .cp button.cp-sort {
+  min-width: 0;
+  min-height: 36px;
+  padding: 2px 0;
+  gap: 3px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+.studio .cp button.cp-sort:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--violet);
+  background: var(--raised);
+}
+.studio .cp button.cp-ban-rate {
+  position: relative;
+  color: var(--red);
+  font-weight: 600;
+}
+.cp-ban-rate i {
+  position: absolute;
+  height: 3px;
+  bottom: 3px;
+  left: 0;
+  background: var(--red);
+  opacity: 0.7;
+}
+.cp-lanes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.cp-lane {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  background: var(--field);
+  border-radius: 9px;
+  padding: 12px;
+  gap: 6px;
+}
+.studio .cp-lane h4 {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  margin-bottom: 4px;
+}
+.studio .cp-lane select,
+.cp-lane > small {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  font-size: 12px;
+  align-content: center;
+  color: var(--tone);
+}
+.cp-group {
+  border-top: 1px solid var(--edge);
+  padding-top: 6px;
+}
+.cp-group > div {
+  gap: 1px;
+  min-height: 44px;
+  color: var(--quiet);
+}
+.studio .cp .cp-group button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--violet);
+}
+.cp-selected {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .cp-lanes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .cp-bans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-match {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cp-toggle {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+  .cp-mirror {
+    grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .studio .cp .cp-wing {
+    grid-template-columns: 45px 45px minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+@media (max-width: 650px) {
+  .cp-lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio .cp-tools > div {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+  }
+  .studio .cp-tools input[type="search"] {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .cp-secondary {
+    display: none;
+  }
+  .cp-mirror {
+    grid-template-columns: minmax(0, 1fr) 94px minmax(0, 1fr);
+  }
+  .studio .cp .cp-wing {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: stretch;
+    padding: 0;
+  }
+  .studio .cp button.cp-champ {
+    flex-direction: column;
+    text-align: center;
+    gap: 2px;
+    padding: 7px 0;
+    font-size: 12px;
+  }
+  .cp-track {
+    height: 6px;
+  }
+  .cp-team {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .studio .cp-team .team-crest {
+    width: 26px;
+    height: 26px;
+  }
+  .studio .cp-toggle button {
+    padding-inline: 6px;
+  }
+  .cp-lane {
+    padding: 8px;
+  }
+  .studio .cp .cp-group button {
+    padding: 2px;
+  }
+  .studio .cp .cp-group .portrait {
+    width: 28px;
+    height: 28px;
+  }
+  .studio .cp button.cp-pick {
+    gap: 4px;
+    font-size: 12px;
+    padding-inline: 0;
+  }
+  .cp-ban-row,
+  .cp-ban-row.cp-label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .cp-lanes {
+    grid-template-columns: 1fr;
+  }
+  .cp-ban-row .portrait {
+    display: none;
+  }
+  .cp-toggle {
+    gap: 0;
+  }
+  .studio .cp-toggle button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+}
+.cp-lanes[data-single="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cp-lanes[data-single="true"] .cp-lane {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+.cp-lanes[data-single="true"] .cp-lane h4 {
+  grid-column: 1/-1;
+}

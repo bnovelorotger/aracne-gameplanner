@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/dev/types/**/*.ts",
+    ".next-e2e/types/**/*.ts",
+    ".next-e2e/dev/types/**/*.ts",
+    ".next-grid-pilot/types/**/*.ts",
+    ".next-grid-pilot/dev/types/**/*.ts",
+    ".next-grid-catalog/types/**/*.ts",
+    ".next-grid-catalog/dev/types/**/*.ts",
+    ".next-grid-catalog-demo/types/**/*.ts",
+    ".next-grid-catalog-demo/dev/types/**/*.ts",
+    ".next-enrichment-pilot/types/**/*.ts",
+    ".next-enrichment-pilot/dev/types/**/*.ts",
+    ".next-historical-enrichment/types/**/*.ts",
+    ".next-historical-enrichment/dev/types/**/*.ts",
+    ".next-canonical-history/types/**/*.ts",
+    ".next-canonical-history/dev/types/**/*.ts",
+    ".next-showcase/types/**/*.ts",
+    ".next-showcase/dev/types/**/*.ts",
+    ".next-canonical-same-origin/types/**/*.ts",
+    ".next-canonical-same-origin/dev/types/**/*.ts",
+    ".next-perf-preview/types/**/*.ts",
+    ".next-perf-preview/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

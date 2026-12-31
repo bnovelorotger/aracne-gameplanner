@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #05080f;
+  --panel: #0a111d;
+  --panel-soft: #0d1726;
+  --border: #1b2b3d;
+  --muted: #8293a8;
+  --cyan: #3ce7ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #e8f0f7;
+  background:
+    radial-gradient(circle at 75% -20%, rgba(23, 122, 159, .25), transparent 34rem),
+    radial-gradient(circle at 5% 30%, rgba(20, 67, 117, .13), transparent 28rem),
+    var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+input, select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #070d17;
+  color: #e8f0f7;
+  border-radius: .65rem;
+  padding: .68rem .78rem;
+  outline: none;
+}
+input:focus, select:focus { border-color: #2597b5; box-shadow: 0 0 0 3px rgba(60,231,255,.07); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.panel { background: linear-gradient(145deg, rgba(13,23,38,.96), rgba(7,13,23,.96)); border: 1px solid var(--border); }
+.eyebrow { color: var(--cyan); letter-spacing: .16em; text-transform: uppercase; font-size: .7rem; font-weight: 700; }
+.muted { color: var(--muted); }
+.grid-lines {
+  background-image: linear-gradient(rgba(60,231,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(60,231,255,.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+
+/* Foreground work only. Keep the track above sticky headers and out of the hit area. */
+.nexus-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9999;
+  height: 3px;
+  pointer-events: none;
+  overflow: hidden;
+  background: #b49bff30;
+  opacity: 0;
+  animation: nexus-reveal 100ms 160ms forwards;
+}
+.nexus-loading::after {
+  content: "";
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #b197ff 45%, #e1d7ff 80%, #bda5ff);
+  border-radius: 0 4px 4px 0;
+  animation: nexus-sweep 1.45s ease-in-out infinite;
+}
+body:has(dialog[open]) > .nexus-loading { display: none; }
+.di-dialog > header > .nexus-loading { position: absolute; inset-inline: -18px; }
+@keyframes nexus-reveal { to { opacity: 1; } }
+@keyframes nexus-sweep { from { transform: translateX(-100%); } to { transform: translateX(240%); } }
+@media (prefers-reduced-motion: reduce) {
+  .nexus-loading { animation: none; opacity: 1; }
+  .nexus-loading::after {
+    width: 100%;
+    animation: none;
+    background: repeating-linear-gradient(115deg, #c2acff 0 8px, #7762a6 8px 13px);
+  }
+}

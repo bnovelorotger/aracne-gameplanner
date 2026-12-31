@@ -1,0 +1,159 @@
+{
+  "query_version": "synthetic-v1",
+  "generated_at": "2026-12-07T12:00:00Z",
+  "tournaments": [
+    {"external_id": "demo-tournament-aurora", "name": "Aurora Invitational", "region": "International"},
+    {"external_id": "demo-tournament-rift", "name": "Rift Masters", "region": "EMEA"}
+  ],
+  "teams": [
+    {"external_id": "demo-team-northstars", "name": "Northstar Five", "acronym": "NSF"},
+    {"external_id": "demo-team-void", "name": "Void Runners", "acronym": "VDR"},
+    {"external_id": "demo-team-titans", "name": "Neon Titans", "acronym": "NTN"},
+    {"external_id": "demo-team-phoenix", "name": "Azure Phoenix", "acronym": "AZP"}
+  ],
+  "players": [
+    {"external_id": "demo-player-orbit", "handle": "Orbit", "role": "top"},
+    {"external_id": "demo-player-flux", "handle": "Flux", "role": "jungle"},
+    {"external_id": "demo-player-echo", "handle": "Echo", "role": "mid"},
+    {"external_id": "demo-player-rune", "handle": "Rune", "role": "bottom"},
+    {"external_id": "demo-player-nova", "handle": "Nova", "role": "top"},
+    {"external_id": "demo-player-pulse", "handle": "Pulse", "role": "jungle"},
+    {"external_id": "demo-player-glint", "handle": "Glint", "role": "mid"},
+    {"external_id": "demo-player-ember", "handle": "Ember", "role": "bottom"}
+  ],
+  "champions": [
+    {"external_id": "demo-champion-aatrox", "name": "Aatrox"},
+    {"external_id": "demo-champion-vi", "name": "Vi"},
+    {"external_id": "demo-champion-orianna", "name": "Orianna"},
+    {"external_id": "demo-champion-jinx", "name": "Jinx"},
+    {"external_id": "demo-champion-ksante", "name": "K'Sante"},
+    {"external_id": "demo-champion-sejuani", "name": "Sejuani"},
+    {"external_id": "demo-champion-azir", "name": "Azir"},
+    {"external_id": "demo-champion-kaisa", "name": "Kai'Sa"}
+  ],
+  "series": [
+    {
+      "external_id": "demo-series-aurora-semi-1",
+      "tournament_external_id": "demo-tournament-aurora",
+      "start_time": "2026-11-20T17:00:00Z",
+      "best_of": 3,
+      "status": "completed",
+      "team_external_ids": ["demo-team-northstars", "demo-team-void"],
+      "winner_team_external_id": "demo-team-northstars",
+      "team_scores": [2, 1],
+      "games": [
+        {
+          "external_id": "demo-game-aurora-s1-g1", "sequence_number": 1,
+          "started_at": "2026-11-20T17:06:00Z", "ended_at": "2026-11-20T17:38:14Z",
+          "duration_seconds": 1934, "patch": "26.22", "winner_team_external_id": "demo-team-void", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-northstars", "side": "blue", "won": false, "kills": 9, "deaths": 15, "gold": 51980, "towers": 4, "dragons": 1},
+            {"team_external_id": "demo-team-void", "side": "red", "won": true, "kills": 15, "deaths": 9, "gold": 58140, "towers": 9, "dragons": 3}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-orbit", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-aatrox", "kills": 3, "deaths": 5, "assists": 4},
+            {"player_external_id": "demo-player-flux", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-vi", "kills": 2, "deaths": 4, "assists": 6},
+            {"player_external_id": "demo-player-echo", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-orianna", "kills": 7, "deaths": 2, "assists": 8},
+            {"player_external_id": "demo-player-rune", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-jinx", "kills": 6, "deaths": 2, "assists": 7}
+          ]
+        },
+        {
+          "external_id": "demo-game-aurora-s1-g2", "sequence_number": 2,
+          "started_at": "2026-11-20T18:02:00Z", "ended_at": "2026-11-20T18:31:08Z",
+          "duration_seconds": 1748, "patch": "26.22", "winner_team_external_id": "demo-team-northstars", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-void", "side": "blue", "won": false, "kills": 7, "deaths": 18, "gold": 47210, "towers": 2, "dragons": 1},
+            {"team_external_id": "demo-team-northstars", "side": "red", "won": true, "kills": 18, "deaths": 7, "gold": 55900, "towers": 10, "dragons": 4}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-orbit", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-ksante", "kills": 5, "deaths": 1, "assists": 11},
+            {"player_external_id": "demo-player-flux", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-sejuani", "kills": 4, "deaths": 2, "assists": 13},
+            {"player_external_id": "demo-player-echo", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-azir", "kills": 3, "deaths": 5, "assists": 2},
+            {"player_external_id": "demo-player-rune", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-kaisa", "kills": 2, "deaths": 4, "assists": 3}
+          ]
+        },
+        {
+          "external_id": "demo-game-aurora-s1-g3", "sequence_number": 3,
+          "started_at": "2026-11-20T18:56:00Z", "ended_at": "2026-11-20T19:35:42Z",
+          "duration_seconds": 2382, "patch": "26.22", "winner_team_external_id": "demo-team-northstars", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-northstars", "side": "blue", "won": true, "kills": 21, "deaths": 17, "gold": 70980, "towers": 10, "dragons": 4},
+            {"team_external_id": "demo-team-void", "side": "red", "won": false, "kills": 17, "deaths": 21, "gold": 66320, "towers": 7, "dragons": 2}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-orbit", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-aatrox", "kills": 8, "deaths": 4, "assists": 9},
+            {"player_external_id": "demo-player-flux", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-vi", "kills": 5, "deaths": 5, "assists": 12},
+            {"player_external_id": "demo-player-echo", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-orianna", "kills": 7, "deaths": 6, "assists": 8},
+            {"player_external_id": "demo-player-rune", "team_external_id": "demo-team-void", "champion_external_id": "demo-champion-jinx", "kills": 6, "deaths": 5, "assists": 7}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "demo-series-aurora-semi-2",
+      "tournament_external_id": "demo-tournament-aurora",
+      "start_time": "2026-11-21T17:00:00Z",
+      "best_of": 3, "status": "completed",
+      "team_external_ids": ["demo-team-titans", "demo-team-phoenix"],
+      "winner_team_external_id": "demo-team-titans", "team_scores": [2, 0],
+      "games": [
+        {
+          "external_id": "demo-game-aurora-s2-g1", "sequence_number": 1,
+          "started_at": "2026-11-21T17:05:00Z", "ended_at": "2026-11-21T17:31:41Z",
+          "duration_seconds": 1601, "patch": "26.22", "winner_team_external_id": "demo-team-titans", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-titans", "side": "blue", "won": true, "kills": 16, "deaths": 5, "gold": 52300, "towers": 10, "dragons": 3},
+            {"team_external_id": "demo-team-phoenix", "side": "red", "won": false, "kills": 5, "deaths": 16, "gold": 43120, "towers": 1, "dragons": 0}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-nova", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-ksante", "kills": 4, "deaths": 1, "assists": 10},
+            {"player_external_id": "demo-player-pulse", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-vi", "kills": 5, "deaths": 1, "assists": 9},
+            {"player_external_id": "demo-player-glint", "team_external_id": "demo-team-phoenix", "champion_external_id": "demo-champion-azir", "kills": 2, "deaths": 5, "assists": 2},
+            {"player_external_id": "demo-player-ember", "team_external_id": "demo-team-phoenix", "champion_external_id": "demo-champion-kaisa", "kills": 2, "deaths": 4, "assists": 1}
+          ]
+        },
+        {
+          "external_id": "demo-game-aurora-s2-g2", "sequence_number": 2,
+          "started_at": "2026-11-21T17:55:00Z", "ended_at": "2026-11-21T18:28:19Z",
+          "duration_seconds": 1999, "patch": "26.22", "winner_team_external_id": "demo-team-titans", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-phoenix", "side": "blue", "won": false, "kills": 12, "deaths": 19, "gold": 55810, "towers": 5, "dragons": 2},
+            {"team_external_id": "demo-team-titans", "side": "red", "won": true, "kills": 19, "deaths": 12, "gold": 62440, "towers": 9, "dragons": 3}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-nova", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-aatrox", "kills": 7, "deaths": 3, "assists": 8},
+            {"player_external_id": "demo-player-pulse", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-sejuani", "kills": 3, "deaths": 4, "assists": 14},
+            {"player_external_id": "demo-player-glint", "team_external_id": "demo-team-phoenix", "champion_external_id": "demo-champion-orianna", "kills": 5, "deaths": 5, "assists": 5},
+            {"player_external_id": "demo-player-ember", "team_external_id": "demo-team-phoenix", "champion_external_id": "demo-champion-jinx", "kills": 4, "deaths": 4, "assists": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "demo-series-rift-showcase",
+      "tournament_external_id": "demo-tournament-rift",
+      "start_time": "2026-12-01T19:00:00Z",
+      "best_of": 1, "status": "completed",
+      "team_external_ids": ["demo-team-northstars", "demo-team-titans"],
+      "winner_team_external_id": "demo-team-titans", "team_scores": [0, 1],
+      "games": [
+        {
+          "external_id": "demo-game-rift-s1-g1", "sequence_number": 1,
+          "started_at": "2026-12-01T19:07:00Z", "ended_at": "2026-12-01T19:43:27Z",
+          "duration_seconds": 2187, "patch": null, "winner_team_external_id": "demo-team-titans", "status": "completed",
+          "teams": [
+            {"team_external_id": "demo-team-northstars", "side": "blue", "won": false, "kills": 14, "deaths": 20, "gold": 62110, "towers": 6, "dragons": 3},
+            {"team_external_id": "demo-team-titans", "side": "red", "won": true, "kills": 20, "deaths": 14, "gold": 67560, "towers": 9, "dragons": 3}
+          ],
+          "players": [
+            {"player_external_id": "demo-player-orbit", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-ksante", "kills": 4, "deaths": 5, "assists": 7},
+            {"player_external_id": "demo-player-flux", "team_external_id": "demo-team-northstars", "champion_external_id": "demo-champion-vi", "kills": 3, "deaths": 6, "assists": 8},
+            {"player_external_id": "demo-player-nova", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-aatrox", "kills": 8, "deaths": 3, "assists": 8},
+            {"player_external_id": "demo-player-pulse", "team_external_id": "demo-team-titans", "champion_external_id": "demo-champion-sejuani", "kills": 4, "deaths": 4, "assists": 13}
+          ]
+        }
+      ]
+    }
+  ]
+}
+
