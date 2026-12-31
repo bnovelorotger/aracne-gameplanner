@@ -5,6 +5,10 @@
 Open **Aracne Judge.cmd**. The private workspace launcher checks the running app.
 The source-only checkout expects the authorized services to be running already.
 Both require the local Python environment, web dependencies and Playwright Chromium.
+After installing the web dependencies, run `pnpm exec playwright install chromium`
+inside `apps/web` if Chromium is missing. The standard Python installation includes
+NumPy and SciPy for B12 inference. No research extras are needed for serving.
+
 The rehearsal starts a temporary HTTPS listener on loopback, uses an isolated
 browser profile, signs in with a temporary review pass and prepares the live
 FlyQuest vs Cloud9 Kia report. Close the window to end the review. The certificate
