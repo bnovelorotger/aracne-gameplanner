@@ -20,10 +20,10 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from nexus_gateway.app import create_app
 from nexus_gateway.config import GatewayConfig
-from nexus_gateway.review import ReviewStore
+from nexus_gateway.review import LIFETIME, ReviewStore
 
 
-def certificate(home: Path) -> str:
+def certificate(home: Path, lifetime: int) -> str:
     key = ec.generate_private_key(ec.SECP256R1())
     name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "review.test")])
     now = datetime.now(UTC)
@@ -34,7 +34,7 @@ def certificate(home: Path) -> str:
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - timedelta(minutes=1))
-        .not_valid_after(now + timedelta(minutes=15))
+        .not_valid_after(now + timedelta(seconds=lifetime, minutes=5))
         .add_extension(x509.SubjectAlternativeName([x509.DNSName("review.test")]), critical=False)
         .sign(key, hashes.SHA256())
     )
@@ -66,8 +66,9 @@ def main() -> int:
         port = sock.getsockname()[1]
         config = GatewayConfig(home, "https://review.test", port=port)
         review = ReviewStore(home, config.origin)
-        label, code = review.issue(time.time() + (14400 if args.present else 600))
-        pin = certificate(home)
+        lifetime = LIFETIME if args.present else 600
+        label, code = review.issue(time.time() + lifetime)
+        pin = certificate(home, lifetime)
         server = uvicorn.Server(
             uvicorn.Config(
                 create_app(config, review=review),
