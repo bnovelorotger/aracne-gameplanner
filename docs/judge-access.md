@@ -68,8 +68,7 @@ remain visible until navigation. Sign out and close the browser on shared device
 The review cookie and pass digests are separate from personal credentials.
 Owner PIN, enrollment and passkey routes are unavailable. Reviewers have the
 same read-only catalog views and ranking routes as the application, including
-Explorer. This is not a restricted subset of teams or games. Verify the audience
-and visibility scope before routing external traffic. If a smaller scope is
+Explorer. This is not a restricted subset of teams or games. Restrict access to authorized reviewers. If a smaller scope is
 required, leave the external route disabled.
 
 ## Operational acceptance

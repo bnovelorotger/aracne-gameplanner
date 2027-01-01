@@ -4,7 +4,11 @@
 
 This source review contains the canonical Next.js workspace, the FastAPI routes, Nexus Data Core and the ranking implementations. The configured presentation host runs the product with an authorized competitive catalog. A source checkout does not include that catalog, player or team assets, personal gateway configuration, secrets, or fitted parameters. The small synthetic fixture is for automated regression tests.
 
-## Try it on the presentation host
+## Online judge access
+
+Use the private HTTPS address and individual code provided by the organizer or project owner. Open the link in a modern browser, enter the code and select **Open Gameplanner**. No GitHub account, API key, software installation or local setup is required for reviewers. Keep your code private. Close the session with **Sign out**.
+
+## Try a matchup
 
 Open the scouting workspace. Choose LCS for both teams, FlyQuest on Blue and Cloud9 Kia on Red. Select Blue as your perspective. Plan first pick and a BO3. Analyze Cloud9 Kia. Check the pick shortlist and B12 ban targets, then open Draft.
 
@@ -64,4 +68,6 @@ node scripts/gameplanner.mjs --present
 
 The first command verifies the starting report. The second runs Standard at 1440 px and Fearless at 390 px. The third leaves a temporary, interactive browser at the report for the reviewer. Close its window to finish. These commands do not configure external access or send input to a provider.
 
-This local review snapshot has no public distribution license. Asset and data rights remain separate.
+## License and data
+
+Original project code is available under the [MIT License](LICENSE). Third-party assets, trademarks, licensed competition data, and fitted model artifacts are excluded from that grant. This repository does not include the competition database, model files, private evidence reports or access codes. The authenticated application displays its own data attribution and access notices.
