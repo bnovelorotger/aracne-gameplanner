@@ -26,7 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("configure")
-    actions.add_parser("serve")
+    serve = actions.add_parser("serve")
+    serve.add_argument("--draft-only", action="store_true", help="Disable Explorer and catalog GET routes.")
     actions.add_parser("status")
     actions.add_parser("issue").add_argument("--until", required=True, help="UTC YYYY-MM-DDTHH:MMZ")
     actions.add_parser("revoke").add_argument("id")
@@ -44,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     store = ReviewStore(config.home, config.origin)
     if args.action == "serve":
         uvicorn.run(
-            create_app(config, review=store),
+            create_app(config, review=store, draft_only=args.draft_only),
             host="127.0.0.1",
             port=config.port,
             access_log=False,

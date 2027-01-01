@@ -55,6 +55,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--present", action="store_true", help="Hand over the live report on this host.")
     mode.add_argument("--ready", action="store_true", help="Check the handoff without showing a window.")
+    parser.add_argument("--draft-only", action="store_true", help="Rehearse without Explorer access.")
     args = parser.parse_args()
     flags = ["--present"] if args.present else ["--ready"] if args.ready else []
     node = shutil.which("node")
@@ -71,7 +72,7 @@ def main() -> int:
         pin = certificate(home, lifetime)
         server = uvicorn.Server(
             uvicorn.Config(
-                create_app(config, review=review),
+                create_app(config, review=review, draft_only=args.draft_only),
                 host="127.0.0.1",
                 port=port,
                 ssl_keyfile=str(home / "key.pem"),

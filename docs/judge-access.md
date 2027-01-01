@@ -65,11 +65,12 @@ or four hours in total, bounded by the pass expiry. Revocation invalidates all
 sessions of that pass on subsequent requests. Previously rendered content may
 remain visible until navigation. Sign out and close the browser on shared devices.
 
+Add `--draft-only` to the serve command to restrict authenticated use to Gameplanner, draft evidence, recommendations and static assets. This denies all catalog GET requests and redirects links to standalone match, series and Explorer pages to Gameplanner. Draft options and the preparation report still contain historical evidence. Test that mode locally with `python scripts/verify_review.py --draft-only`.
+
 The review cookie and pass digests are separate from personal credentials.
-Owner PIN, enrollment and passkey routes are unavailable. Reviewers have the
+Owner PIN, enrollment and passkey routes are unavailable. By default reviewers have the
 same read-only catalog views and ranking routes as the application, including
-Explorer. This is not a restricted subset of teams or games. Restrict access to authorized reviewers. If a smaller scope is
-required, leave the external route disabled.
+Explorer. This is not a restricted subset of teams or games. Restrict access to authorized reviewers and leave external routing disabled if the selected scope exceeds permissions.
 
 ## Operational acceptance
 

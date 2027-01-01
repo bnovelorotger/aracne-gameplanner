@@ -102,3 +102,21 @@ def test_review_rate_limit(tmp_path: Path) -> None:
         for expected in [401, 429]:
             response = client.post("/auth/review", headers={"origin": ORIGIN}, json={"code": "invalid"})
             assert response.status_code == expected
+
+
+def test_draft_only_excludes_catalog(tmp_path: Path) -> None:
+    config = GatewayConfig(tmp_path, ORIGIN)
+    review = ReviewStore(tmp_path, ORIGIN)
+    with pytest.raises(ValueError):
+        create_app(config, draft_only=True)
+    _, code = review.issue(review.clock() + 300)
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text="ok"))
+    app = create_app(config, review=review, draft_only=True, transport=transport)
+    with TestClient(app, base_url=ORIGIN, headers={"origin": ORIGIN}) as client:
+        assert client.post("/auth/review", json={"code": code}).status_code == 200
+        assert client.get("/explorer", follow_redirects=False).headers["location"] == "/draft/preparation"
+        assert client.get("/draft/preparation").status_code == 200
+        for path in ["matches", "matches/1", "series/2", "filters", "role-coverage"]:
+            assert client.get("/api/enrichment/" + path).status_code == 404
+        for action in ["options", "preparation", "lineups", "evidence", "ban-clean", "fearless-risk"]:
+            assert client.post("/api/enrichment/draft/v1/" + action, json={}).status_code == 200

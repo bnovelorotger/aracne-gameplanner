@@ -228,7 +228,10 @@ def create_app(
     transport: httpx.AsyncBaseTransport | None = None,
     attempts_per_minute: int = 10,
     review: ReviewStore | None = None,
+    draft_only: bool = False,
 ) -> ASGIApp:
+    if draft_only and not review:
+        raise ValueError("Draft-only routing requires an isolated review store.")
     if review and (store or review.origin != config.origin):
         raise ValueError("Invalid reviewer configuration.")
     owner = None if review else store or AuthStore(config.database, clock)
@@ -489,8 +492,8 @@ def create_app(
             return _json_error(401, "Authentication required.")
         if path.startswith("/api/"):
             api_path = path[len("/api") :]
-            allowed = (request.method == "GET" and API_GET.match(api_path)) or (
-                request.method == "POST" and API_POST.match(api_path)
+            allowed = (not draft_only and request.method == "GET" and API_GET.fullmatch(api_path)) or (
+                request.method == "POST" and API_POST.fullmatch(api_path)
             )
             if not allowed:
                 return _json_error(404, "Not found.")
@@ -499,6 +502,11 @@ def create_app(
             return await proxy(request, "api", raw[len(b"/api") :])
         if request.method not in ("GET", "HEAD"):
             return _json_error(405, "Method not allowed.")
+        if draft_only and not (
+            path in (DEFAULT_NEXT, "/draft/simulator", "/draft/badges", "/grid-attribution.png")
+            or path.startswith(("/_next/static/", "/icons/", "/portraits/"))
+        ):
+            return RedirectResponse(DEFAULT_NEXT, 303)
         return await proxy(request, "web", raw)
 
     async def not_found(_: Request) -> Response:
