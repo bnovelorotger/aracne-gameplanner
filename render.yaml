@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: aracne-gameplanner
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /_gateway/health
+    envVars:
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=160

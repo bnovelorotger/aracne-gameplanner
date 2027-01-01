@@ -1,6 +1,7 @@
 """Draft Intelligence reads under the same source and retention gates as Explorer."""
 
 import asyncio
+import os
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 from typing import Annotated, Literal
@@ -48,8 +49,9 @@ router = APIRouter(tags=["draft preparation"])
 _HISTORY = TypeAdapter(list[Observation])
 
 Weight = Annotated[float, Field(ge=0, le=100, strict=True)]
-URGENCY_FILE = Path(__file__).resolve().parents[3] / "out" / "urgency-study" / "active-v1.json"
-COST_FILE = Path(__file__).resolve().parents[3] / "out" / "split-study" / "active-cost-v1.json"
+MODEL_HOME = Path(os.getenv("NEXUS_MODEL_HOME", Path(__file__).resolve().parents[3] / "out"))
+URGENCY_FILE = MODEL_HOME / "urgency-study" / "active-v1.json"
+COST_FILE = MODEL_HOME / "split-study" / "active-cost-v1.json"
 
 
 FEARLESS_COST_FILE = COST_FILE.parents[1] / "fearless-study/2026-rules/active-cost-v1.json"

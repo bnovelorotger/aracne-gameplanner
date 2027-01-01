@@ -49,6 +49,13 @@ pnpm build
 
 The build verifies compilation. The operational path requires the separately provisioned read-only canonical service and matching active model revisions. Never point tests at a retained catalog.
 
+## Deploy a review instance
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bnovelorotger/aracne-gameplanner)
+
+Operator setup only. The default service starts locked with no dataset or valid codes.
+Read the [private provisioning and verification guide](docs/render.md) before granting access.
+
 ## Independent judge access
 
 Use the [review gateway runbook](docs/judge-access.md) for a disposable HTTPS rehearsal
