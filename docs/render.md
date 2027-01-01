@@ -28,3 +28,15 @@ Set these secrets on the service, never in the blueprint:
 On restart, sessions end and the service restores a fresh copy. Do not rely on the free filesystem for storage. For withdrawal or revocation, suspend the service immediately, invalidate the old download, remove grants and replace the snapshot only after reconciliation. An offline snapshot cannot detect changes on the original machine. Remove private copies at the end of the approved window.
 
 Before sharing, test invalid and valid codes, real recommendations, mobile Fearless carryover, logout and denied follow-up API access. Repeat after idle shutdown. Check logs for memory pressure and cold-start duration. See [Render free limits](https://render.com/docs/free) and [Blueprint documentation](https://render.com/docs/blueprint-spec).
+
+## Trial record · 2027-01-01
+
+[Hosted sign-in](https://aracne-gameplanner.onrender.com/) deployed from 9f2e089. The initial deployment was locked, without a snapshot or valid passes. From apps/web with Playwright Chromium installed, run the following check once per deployment. Each run consumes two rejected login attempts.
+
+```sh
+node scripts/check-render.mjs
+```
+
+The check passed at 390 and 1440 pixels. Warm navigation to the heading took 1.07 and 0.87 seconds respectively on the second run. Anonymous API requests returned 401 with no-store. These times exclude report generation and cold starts.
+
+Local Docker verification with separately authorized inputs passed 20 Standard turns and 27 Fearless turns including ten game-two locks, authenticated ranking requests, logout and denied follow-up access. A first local run timed out during scouting. A repeat with the Linux host kept active passed under a 512 MiB limit, reaching that ceiling including file cache. The test did not simulate the hosted CPU quota. Python tests passed (75 with one warning), Node tests passed (56), and the production build and lint checks passed.
