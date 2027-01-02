@@ -1,6 +1,6 @@
 # What to test in Gameplanner
 
-Use the authorized presentation host to exercise the live models. Each reviewer can choose their own actions. Avoid recording or exporting private game evidence.
+[Open Gameplanner](https://aracne-gameplanner.onrender.com/). Start with FlyQuest on Blue and Cloud9 Kia on Red in LCS. Select the Blue perspective, first pick and BO3. Analyze Cloud9 Kia and open Draft. Choose your own actions. The hosted version shows aggregate evidence without individual replays.
 
 | Reviewer action | Expected behavior | Interpretation |
 | --- | --- | --- |

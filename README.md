@@ -6,7 +6,11 @@ This source review contains the canonical Next.js workspace, the FastAPI routes,
 
 ## Online judge access
 
-Use the private HTTPS address and individual code provided by the organizer or project owner. Open the link in a modern browser, enter the code and select **Open Gameplanner**. No GitHub account, API key, software installation or local setup is required for reviewers. Keep your code private. Close the session with **Sign out**.
+[Open Aracne Gameplanner](https://aracne-gameplanner.onrender.com/) · [Walkthrough](WALKTHROUGH.md)
+
+Open the link on mobile or desktop. No account or access code is required. The free instance can take about a minute to wake up. Keep the tab open while it starts.
+
+The live draft uses real competitive history and fitted rankings. Public evidence shows aggregate counts. Individual game replays, the sequence playbook and Match Explorer remain private. Champion and team initials stand in for optional artwork.
 
 ## Try a matchup
 
@@ -56,7 +60,7 @@ The build verifies compilation. The operational path requires the separately pro
 Operator setup only. The default service starts locked with no dataset or valid codes.
 Read the [private provisioning and verification guide](docs/render.md) before granting access.
 
-## Independent judge access
+## Optional private rehearsal
 
 Use the [review gateway runbook](docs/judge-access.md) for a disposable HTTPS rehearsal
 or a separately routed judge service. The real host must already have the licensed
@@ -77,4 +81,4 @@ The first command verifies the starting report. The second runs Standard at 1440
 
 ## License and data
 
-Original project code is available under the [MIT License](LICENSE). Third-party assets, trademarks, licensed competition data, and fitted model artifacts are excluded from that grant. This repository does not include the competition database, model files, private evidence reports or access codes. The authenticated application displays its own data attribution and access notices.
+Original project code is available under the [MIT License](LICENSE). Third-party assets, trademarks, licensed competition data, and fitted model artifacts are excluded from that grant. This repository does not include the competition database, model files, private evidence reports or access codes. The application displays the required attribution and non-endorsement notices.
