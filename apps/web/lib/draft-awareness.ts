@@ -121,16 +121,16 @@ export function responses(scope: WindowData | undefined, actor: Actor, moves: Mo
   for (const table of scope.tables) {
     const source = table.opposing_turns, answer = table.response_turns;
     if (table.metric !== "response" || table.before || !source?.length || !answer?.length ||
-      !table.draft_indices?.length || source.at(-1)! > moves.length || answer.at(-1)! <= moves.length ||
+      (!table.opposing_block?.length && !table.draft_indices?.length) || source.at(-1)! > moves.length || answer.at(-1)! <= moves.length ||
       !answer.every(i => turns[i-1]?.actor === actor && turns[i-1]?.kind === "Pick") ||
       !source.every(i => moves[i-1]?.actor !== actor && moves[i-1]?.kind === "Pick")) continue;
-    const sample = scope.drafts?.[table.draft_indices[0]];
-    if (!source.every(i => sample?.[i-1]?.champion === names.get(moves[i-1].id)?.name)) continue;
+    const sample = scope.drafts?.[table.draft_indices?.[0] ?? -1];
+    if (!source.every((i,j) => (table.opposing_block?.[j] ?? sample?.[i-1]?.champion) === names.get(moves[i-1].id)?.name)) continue;
     const rows = table.rows.flatMap(row => {
       const id = row.champion_id ?? lookup.get(row.label);
       const ref = id && names.get(id);
       if (!ref || used.has(ref.id)) return [];
-      const outcomes = table.draft_indices!.flatMap(index => {
+      const outcomes = (table.draft_indices ?? []).flatMap(index => {
         const draft = scope.drafts?.[index], won = scope.draft_results?.[index]?.won;
         return won != null && answer.some(i => draft?.[i-1]?.champion === ref.name) ? [won] : [];
       });

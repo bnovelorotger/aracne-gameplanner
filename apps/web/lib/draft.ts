@@ -83,6 +83,7 @@ export type Row = {
   slots: number[] | null;
 };
 export type Table = {
+  opposing_block?: string[];
   draft_indices?: number[];
   response_turns?: number[];
   opposing_turns?: number[];
@@ -101,6 +102,7 @@ export type BanHistory = {
   counts: Record<string, Record<string, Record<string, number>>>;
 };
 export type WindowData = {
+  matchup_counts?: Record<string, Record<string, [number, number]>>;
   ban_history?: BanHistory | null;
   draft_results?: { side?: string | null; opponent: Name; won: boolean | null }[];
   drafts?: DraftTurn[][];
@@ -119,6 +121,7 @@ export type WindowData = {
   exclusions: Record<string, number>;
 };
 export type Report = {
+  aggregate_only?: boolean;
   ban_b12?: boolean;
   ban_meta?: BanHistory | null;
   cost_limits?: [number, number] | null;

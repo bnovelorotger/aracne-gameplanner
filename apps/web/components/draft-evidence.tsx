@@ -23,13 +23,15 @@ export function useDraftRead<T extends { origin: string }>(
   path: string,
   input: unknown,
   invalidate: (message: string) => void,
+  skip = false,
 ) {
   const body = JSON.stringify(input);
   const [attempt, retry] = useState(0);
   const key = path + body + attempt;
   const [state, set] = useState<{ key: string; result?: T; error?: string }>();
-  useLoading(state?.key !== key);
+  useLoading(!skip && state?.key !== key);
   useEffect(() => {
+    if (skip) return;
     const controller = new AbortController();
     // The local proxy allows 120 seconds for a cold canonical catalog.
     // Give initial preparation room under contention within the 90s gateway limit.
@@ -60,7 +62,7 @@ export function useDraftRead<T extends { origin: string }>(
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [body, key, invalidate, path]);
+  }, [body, key, invalidate, path, skip]);
   return { ...(state?.key === key ? state : {}), retry: () => retry((n) => n + 1) };
 }
 
@@ -91,6 +93,7 @@ export function Drilldown({
       page_size: 10,
     },
     invalidate,
+    report.aggregate_only,
   );
   useEffect(() => {
     const dialog = ref.current!;
@@ -130,7 +133,13 @@ export function Drilldown({
           Close
         </button>
       </header>
-      {detail.game || detail.series ? (
+      {report.aggregate_only ? (
+        <div className="ev-summary">
+          <div><strong>{count(row.positive)}</strong><small>Supporting games and series</small></div>
+          <div><strong>{count(table.comparable)}</strong><small>Comparable sample</small></div>
+          <p>Public view · Individual match replays are private.</p>
+        </div>
+      ) : detail.game || detail.series ? (
         <>
           <button className="di-link" onClick={() => open({})}>
             ← Back to evidence

@@ -532,3 +532,17 @@ def test_scoped_lineup_menu(client: TestClient) -> None:
     for codes in [[], ["missing"], [edition["competition"]] * 2]:
         invalid = body | dict(rival_scope={"competitions": codes})
         assert client.post(PREFIX + "/lineups", json=invalid).status_code == 422
+
+
+def test_public_summary_has_no_individual_drafts() -> None:
+    from nexus_api.public_draft import summarize
+
+    report, _ = prepare(CTX, [fixture("g1", "s1"), fixture("g2", "s2")], "synthetic")
+    assert report.windows[0].drafts
+    summarize(report)
+    assert report.aggregate_only
+    for scope in [*report.windows, *report.combined]:
+        assert scope.matchup_counts is not None
+        assert not scope.drafts and not scope.draft_results
+        assert all(not table.draft_indices for table in scope.tables)
+        assert all(row.latest_game is None for table in scope.tables for row in table.rows)

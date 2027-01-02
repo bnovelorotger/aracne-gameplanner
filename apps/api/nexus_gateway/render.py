@@ -16,6 +16,7 @@ import uvicorn
 
 from nexus_gateway.app import create_app
 from nexus_gateway.config import GatewayConfig
+from nexus_gateway.release import SECRETS, materialize
 from nexus_gateway.review import ReviewStore
 
 
@@ -37,17 +38,22 @@ def configure_passes(store: ReviewStore, raw: str) -> None:
                 )
 
 
-def provision(home: Path, store: ReviewStore) -> None:
+def provision(home: Path, store: ReviewStore) -> bool:
     url = os.environ.pop("REVIEW_SNAPSHOT_URL", "")
     expected = os.environ.pop("REVIEW_SHA256", "")
     grants = os.environ.pop("REVIEW_PASSES", "")
-    if not any((url, expected, grants)):
-        return
+    public = (SECRETS / "aracne-runtime.json").is_file()
+    if public:
+        if url or grants or expected:
+            raise ValueError("Ambiguous runtime mode")
+        expected = materialize(home / "runtime.zip")
+    elif not any((url, expected, grants)):
+        return False
     if not re.fullmatch("[a-f0-9]{64}", expected):
         raise ValueError("Missing digest")
     from nexus_gateway.snapshot import restore
 
-    bundle = Path("/run/private/runtime.zip")
+    bundle = home / "runtime.zip" if public else Path("/run/private/runtime.zip")
     if url:
         if not url.startswith("https://"):
             raise ValueError("HTTPS required")
@@ -59,9 +65,11 @@ def provision(home: Path, store: ReviewStore) -> None:
                     stream.write(chunk)
     os.environ["NEXUS_MODEL_HOME"] = str(home / "models")
     restore(bundle, expected, home / "models")
-    if url:
+    if url or public:
         bundle.unlink()
-    configure_passes(store, grants)
+    if not public:
+        configure_passes(store, grants)
+    return public
 
 
 def main() -> None:
@@ -72,7 +80,8 @@ def main() -> None:
         config = GatewayConfig(home, os.environ["RENDER_EXTERNAL_URL"])
         review = ReviewStore(home, config.origin)
         try:
-            provision(home, review)
+            public = provision(home, review)
+            os.environ["ARACNE_PUBLIC_SUMMARIES"] = "1" if public else "0"
         except Exception:
             raise SystemExit("Private provisioning failed. Check source, digest and grants.") from None
         commands = [
@@ -103,7 +112,7 @@ def main() -> None:
                         time.sleep(0.2)
                 else:
                     raise SystemExit("Upstream timed out")
-            app = create_app(config, review=review, draft_only=True)
+            app = create_app(config, review=review, draft_only=True, public_summary=public)
             server = uvicorn.Server(
                 uvicorn.Config(
                     app,

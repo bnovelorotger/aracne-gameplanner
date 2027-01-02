@@ -29,7 +29,10 @@ export default function ProductFrame({
         {GRID_CANONICAL ? (
           <div className="studio-source">
             <Image src="/grid-attribution.png" alt="GRID" width={42} height={27} unoptimized />
-            <small>Official Riot Esports Data powered by GRID</small>
+            <div>
+              <small>Official Riot Esports Data powered by GRID</small>
+              <small>Aracne and any product on it are not endorsed or sponsored by Riot Games or GRID.</small>
+            </div>
           </div>
         ) : (
           <strong>DEMO · Synthetic draft overlay</strong>
@@ -38,7 +41,7 @@ export default function ProductFrame({
       <main>{children}</main>
       <footer>
         {GRID_CANONICAL
-          ? "Aracne and any product on it are not endorsed or sponsored by Riot Games or GRID."
+          ? "Aracne was created under Riot Games’ Legal Jibber Jabber policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project."
           : "Synthetic practice data only. No GRID history."}
       </footer>
     </div>

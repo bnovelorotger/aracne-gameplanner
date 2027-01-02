@@ -229,7 +229,11 @@ def create_app(
     attempts_per_minute: int = 10,
     review: ReviewStore | None = None,
     draft_only: bool = False,
+    public_summary: bool = False,
 ) -> ASGIApp:
+    if public_summary and not draft_only:
+        raise ValueError("Public mode requires the restricted draft API")
+    public_limit = RateLimiter(240, 480, 60, clock)
     if draft_only and not review:
         raise ValueError("Draft-only routing requires an isolated review store.")
     if review and (store or review.origin != config.origin):
@@ -477,7 +481,9 @@ def create_app(
         path = request.url.path
         if path in PUBLIC_WEB_PATHS and request.method in ("GET", "HEAD"):
             return await proxy(request, "web", raw)
-        if not authenticated(request):
+        if public_summary and path in ("/", "/auth/login"):
+            return RedirectResponse(DEFAULT_NEXT, 303)
+        if not public_summary and not authenticated(request):
             navigation = (
                 request.method == "GET"
                 and (
@@ -492,6 +498,11 @@ def create_app(
             return _json_error(401, "Authentication required.")
         if path.startswith("/api/"):
             api_path = path[len("/api") :]
+            if public_summary:
+                if api_path.endswith("/evidence") or raw != path.encode() or request.url.query:
+                    return _json_error(404, "Not found.")
+                if not public_limit.allow(_client_hint(request)):
+                    return _json_error(429, "Please wait a minute and retry.")
             allowed = (not draft_only and request.method == "GET" and API_GET.fullmatch(api_path)) or (
                 request.method == "POST" and API_POST.fullmatch(api_path)
             )
@@ -535,6 +546,8 @@ def create_app(
         Route("/auth/{rest:path}", not_found, methods=["GET", "POST"]),
         Route("/{rest:path}", dispatch, methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]),
     ]
+    if public_summary:
+        routes = [routes[0], routes[-1]]
     app = Starlette(routes=routes, lifespan=lifespan)
     return Guard(app, config)
 

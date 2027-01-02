@@ -44,6 +44,9 @@ from sqlalchemy.orm import Session
 
 from nexus_api.draft_memo import DraftMemo, draft_memo
 from nexus_api.enrichment_routes import scoped_connection
+from nexus_api.public_draft import summarize
+
+PUBLIC = os.getenv("ARACNE_PUBLIC_SUMMARIES") == "1"
 
 router = APIRouter(tags=["draft preparation"])
 _HISTORY = TypeAdapter(list[Observation])
@@ -225,7 +228,7 @@ def routes(prefix: str, *, demo: bool) -> None:
             if enabled:
                 report.ban_b12 = True
                 report.ban_meta = ban_meta(conn, report.context, history)
-            if memo and not query:
+            if memo and not query and not PUBLIC:
                 # The UI sends report.context with the resolved reference patch.
                 resolved = "cohort:" + report.context.model_dump_json()
                 memo.put(resolved, compress(_HISTORY.dump_json(history), level=1))
@@ -278,6 +281,8 @@ def routes(prefix: str, *, demo: bool) -> None:
         result.fearless_cost_limits = fearless
         result.standard_hybrid = standard
         result.fearless_risk = risk
+        if PUBLIC:
+            summarize(result)
         if memo:
             raw = result.model_dump_json().encode()
             # Several full reports can otherwise evict each other before their
@@ -344,6 +349,8 @@ def routes(prefix: str, *, demo: bool) -> None:
     def examples(body: EvidenceRequest, conn: HistoryRead, response: Response) -> Evidence:
         response.headers["Cache-Control"] = "no-store"
         version = snapshot(conn)
+        if PUBLIC:
+            raise HTTPException(404, 'Individual games are private')
         result = read(conn, body.context, body, memo=draft_memo(conn, version))
         verify(conn, version, draft=True)
         assert isinstance(result, Evidence)

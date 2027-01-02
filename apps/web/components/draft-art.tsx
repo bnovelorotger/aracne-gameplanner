@@ -13,7 +13,7 @@ export function Portrait({ name }: { name: string }) {
   const [failed, fail] = useState("");
   const key = name.toLowerCase();
   const slug = Object.hasOwn(names, key) ? names[key] : undefined;
-  if (!slug || failed === slug)
+  if (process.env.NEXT_PUBLIC_ARACNE_CONTAINER === "1" || !slug || failed === slug)
     return (
       <span aria-hidden="true" className="portrait substitute">
         {name.slice(0, 2).toUpperCase()}
@@ -50,7 +50,7 @@ const BadgeContext = createContext(new Map<string, Badge>());
 export function TeamBadges({ options, children }: { options: Options; children: ReactNode }) {
   const [catalog, setCatalog] = useState<Badge[]>([]);
   useEffect(() => {
-    if (!GRID_CANONICAL || options.origin !== "real") return;
+    if (process.env.NEXT_PUBLIC_ARACNE_CONTAINER === "1" || !GRID_CANONICAL || options.origin !== "real") return;
     const controller = new AbortController();
     fetch("/draft/badges", { cache: "no-store", signal: controller.signal })
       .then((response) => (response.ok ? response.json() : []))

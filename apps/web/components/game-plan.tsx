@@ -99,7 +99,7 @@ function openingReply(own: WindowData | undefined, opener: string, position: Pla
     const second = turns.length === 2 && turns[0] === 8 && turns[1] === 9;
     if (!(first && position !== "First") && !(second && position !== "Second")) continue;
     const draft = own.drafts?.[table.draft_indices?.[0] ?? -1];
-    const block = turns.map((turn) => draft?.[turn - 1]?.champion);
+    const block = table.opposing_block ?? turns.map((turn) => draft?.[turn - 1]?.champion);
     if (block[0] !== opener || block.some((name) => !name)) continue;
     for (const row of table.rows) {
       if (row.positive.series >= 2) replies.push({ proof: { scope: own, table, row }, opening: block.map(String), block: block.join(" + ") });

@@ -10,6 +10,7 @@ const phases = ["", "Openers & bans", "First rotation", "Pairings", "Closing pic
 
 export function DraftPlaybook({board, inspect}: Props) {
   const [visited, visit] = useState(false);
+  if (board.rival.matchup_counts) return null;
   return <details className="draft-book" onToggle={e => { if (e.currentTarget.open) visit(true); }}>
     <summary><b>Our options</b><span>Opponent tendencies</span><small>{phases[board.turn.phase]}</small></summary>
     {visited && <Patterns key={JSON.stringify([board.turn,board.played,board.pools.us.teamId,board.pools.them.teamId])}

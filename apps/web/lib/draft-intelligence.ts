@@ -43,6 +43,10 @@ export function roleProjection(pool: TeamPool, picks: string[], used: Set<string
 
 // One game per aligned draft/result. Only count actual opposing picks with a known outcome.
 export function versus(scope: WindowData | undefined, champion: string, opponent: string) {
+  if (scope?.matchup_counts) {
+    const counts = scope.matchup_counts[champion]?.[opponent];
+    return counts ? { games: counts[0], wins: counts[1] } : null;
+  }
   let wins = 0, games = 0;
   scope?.drafts?.forEach((draft, index) => {
     const result = scope.draft_results?.[index];

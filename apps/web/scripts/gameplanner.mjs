@@ -2,10 +2,11 @@ import { chromium } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const review = process.argv.includes("--review") ? JSON.parse(readFileSync(0,"utf8")) : null;
+const direct = process.argv.includes("--direct");
 let step = "browser startup";
 async function walkthrough(page, handoff) {
   // Keep team evidence and draft moves in a disposable browser context.
-  const origin = review ? "https://review.test" : "http://127.0.0.1:3371";
+  const origin = process.argv.includes("--hosted") ? "https://aracne-gameplanner.onrender.com" : review ? "https://review.test" : "http://127.0.0.1:3371";
   const check = (v, label) => { if (!v) throw Error(label); };
   const button = name => page.getByRole("button", {name, exact:true});
   const reads = new Set(["options","lineups","preparation","evidence","ban-clean","standard-risk","fearless-risk"]);
@@ -33,7 +34,7 @@ async function walkthrough(page, handoff) {
   };
   step = "matchup";
   await page.goto(origin+"/draft/preparation",{waitUntil:"domcontentloaded"});
-  if (review) {
+  if (review && !direct) {
     step = "reviewer sign-in";
     await page.getByRole("heading",{name:"Judge access"}).waitFor({timeout:15000});
     check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"login overflow");
@@ -64,6 +65,12 @@ async function walkthrough(page, handoff) {
   step = "report";
   const [response] = await Promise.all([wait("preparation"),button("Analyze Cloud9 Kia").click()]);
   check(response.headers()["cache-control"]?.includes("no-store"), "preparation cache");
+  if (direct) {
+    const report = await response.json();
+    check(report.origin === "real" && report.aggregate_only, "aggregate report");
+    check([...report.windows, ...report.combined].every(w =>
+      !w.drafts?.length && !w.draft_results?.length && w.tables.every(t => !t.draft_indices?.length)), "history hidden");
+  }
   step = "scouting recommendations";
   await page.locator('.sc-ban-targets[data-ban-mode="B12"]').waitFor({timeout:90000});
   check(await page.locator(".sc-picks .sc-stat").count() >= 3 &&
@@ -126,7 +133,7 @@ async function walkthrough(page, handoff) {
       check(result.locks===10 && await tile(played[0]).isEnabled(),"carryover");
     }
   }
-  if (review) {
+  if (review && !direct) {
     step = "reviewer logout";
     const signedOut = await page.evaluate(async () => {
       const response = await fetch("/auth/logout",{method:"POST"});

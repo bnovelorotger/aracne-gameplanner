@@ -4,13 +4,16 @@ RUN npm install -g pnpm@11.25.0
 COPY apps/web/package.json apps/web/pnpm-lock.yaml apps/web/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY apps/web/ ./
-ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_NEXUS_DATA_MODE=grid-canonical-history NEXT_PUBLIC_API_URL=/api NEXUS_API_PROXY_TARGET=http://127.0.0.1:8871
-RUN pnpm build && CI=true pnpm prune --prod
+ENV NEXT_PUBLIC_ARACNE_CONTAINER=1 NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_NEXUS_DATA_MODE=grid-canonical-history NEXT_PUBLIC_API_URL=/api NEXUS_API_PROXY_TARGET=http://127.0.0.1:8871
+RUN pnpm build && CI=true pnpm prune --prod && rm -rf .next-canonical-same-origin/cache
 
 FROM python:3.12-slim-bookworm
 WORKDIR /srv
 COPY pyproject.toml ./
 RUN python -c "import tomllib; print(*tomllib.load(open('pyproject.toml','rb'))['project']['dependencies'],sep='\n')" > /tmp/requirements.txt && pip install --no-cache-dir -r /tmp/requirements.txt
+COPY scripts/fetch_release.py /srv/fetch_release.py
+ARG SNAPSHOT_REVISION=review-v1
+RUN --mount=type=secret,id=aracne-fetch python /srv/fetch_release.py
 COPY apps/api/ apps/api/
 COPY packages/ packages/
 RUN pip install --no-cache-dir --no-deps . && useradd --create-home reviewer

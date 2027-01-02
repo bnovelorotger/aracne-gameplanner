@@ -1,8 +1,11 @@
 **
 !pyproject.toml
+!scripts/fetch_release.py
 !apps/
 !apps/web/
 !apps/web/app/**
+!apps/web/public/grid-attribution.png
+!apps/web/public/icons/hilo.svg
 !apps/web/components/**
 !apps/web/lib/**
 !apps/web/*.ts

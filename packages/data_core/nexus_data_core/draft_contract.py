@@ -226,6 +226,7 @@ class LineupMenu(BaseModel):
 
 
 class Table(BaseModel):
+    opposing_block: list[str] | None = None
     draft_indices: list[int] = []
     response_turns: list[int] = []
     opposing_turns: list[int] = []
@@ -250,6 +251,7 @@ class BanHistory(BaseModel):
 
 
 class Window(BaseModel):
+    matchup_counts: dict[str, dict[str, list[int]]] | None = None
     ban_history: BanHistory | None = None
     draft_results: list[MatchResult] = []
     drafts: list[list[DraftTurn]] = []
@@ -269,6 +271,7 @@ class Window(BaseModel):
 
 
 class Report(BaseModel):
+    aggregate_only: bool = False
     ban_b12: bool = False
     ban_meta: BanHistory | None = None
     cost_limits: tuple[int, int] | None = None
